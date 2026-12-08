@@ -39,161 +39,109 @@
 
             <div id="projects" class="sub-container sc2">
                 <h1>Projects</h1>
-                <p class="disclaimer">
-                    <b>Note</b>: Click on a project's image to play in the browser (excluding the Veracity Logic project).
-                    <br><br>
-                    Press F to enter fullscreen once the game has loaded.
-                </p>
 
-                <!-- Wetlands project
-                <div class="project-container project-container-left">
-                    <div class="content-frame left pointer" id="wetlands-frame">
-                        <img class="contents" src="./wetlands/wetlands-img.png">
-                        <div class="overlay">
-                            <div class="spinner invisible"></div>
-                            <p class="overlay-text invisible">Click to load</p>
-                        </div>
-                    </div>
-                    <div>
+                <div class="project-grid">
+
+                    <!-- Wetlands project -->
+                    <div class="project-container">
                         <h2>Wetlands Project</h2>
-                        <p>
-                            Aotearoa has beautiful flora and fauna; I want to capture this in a 
-                            game where the objective is to restore a wetland that has been overrun by invasive species.
-                        </p>
-                        <p>
-                            This project is still very young. But so far, I've developed a tree growth algorithm, 
-                            which includes procedural generation of the branches at runtime. My next feature goals 
-                            include calculating growth based on light occlusion, and avoiding intersection of branches.
-                        </p>
+                        <div class="content-frame pointer" id="wetlands-frame">
+                            <img class="contents" src="./wetlands/wetlands-img.jpg">
+                        </div>
+                        <!-- <div>
+                            <p>
+                                Aotearoa has beautiful flora and fauna; I want to capture this in a 
+                                game where the objective is to restore a wetland that has been overrun by invasive species.
+                            </p>
+                            <p>
+                                This project is still very young. But so far, I've developed a tree growth algorithm, 
+                                which includes procedural generation of the branches at runtime. My next feature goals 
+                                include calculating growth based on light occlusion, and avoiding intersection of branches.
+                            </p>
+                        </div> -->
                     </div>
-                </div> -->
-                <!-- Random change to force re-deployment... -->
 
-                <!-- Chronodrive project -->
-                <div class="project-container">
-                    <div>
+                    <!-- Chronodrive project -->
+                    <div class="project-container">
                         <h2>Chronodrive Video Game</h2>
-                        <p>
-                            This project was nominated for the Student's Slice category at
-                            <a href="https://nzgamesfest.com/the-pavs/" target="_blank">The Pavs</a> in the 2025 ceremony.
-                        </p>
-                        <p>
-                            Chronodrive is a pretty conventional, story-driven 2D platformer.
-                            I worked on it for around 2 months, as part of the COSC360 course at Otago University.
-                        </p>
-                        <p>
-                            Through this project, I consolidated my skills in Unity 2D, in particular with C# and HLSL. I also
-                            learned quite a bit about pixel art, level design, and general project management.
-                        </p>
-                    </div>
-                    <div class="content-frame pointer" id="chronodrive-frame">
-                        <img class="contents" src="./chronodrive/chronodrive-img.png">
-                        <div class="overlay">
-                            <div class="spinner invisible"></div>
-                            <p class="overlay-text invisible">Click to load</p>
+                        <div class="content-frame pointer" id="chronodrive-frame">
+                            <img class="contents" src="./chronodrive/chronodrive-img.png">
                         </div>
+                        <!-- <div>
+                            <p>
+                                This project was nominated for the Student's Slice category at
+                                <a href="https://nzgamesfest.com/the-pavs/" target="_blank">The Pavs</a> in the 2025 ceremony.
+                            </p>
+                            <p>
+                                Chronodrive is a pretty conventional, story-driven 2D platformer.
+                                I worked on it for around 2 months, as part of the COSC360 course at Otago University.
+                            </p>
+                            <p>
+                                Through this project, I consolidated my skills in Unity 2D, in particular with C# and HLSL. I also
+                                learned quite a bit about pixel art, level design, and general project management.
+                            </p>
+                        </div> -->
                     </div>
-                </div>
 
-                <!-- Little Engine project -->
-                <div class="project-container project-container-left">
-                    <div class="content-frame left pointer" id="little-engine-frame">
-                        <img class="contents" src="./engine/little-engine-img.png">
-                        <canvas class="contents" id="canvas" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
-                        <div class="overlay">
-                            <div class="spinner invisible"></div>
-                            <p class="overlay-text invisible">Click to load</p>
-                        </div>
-                    </div>
-                    <div>
+                    <!-- Little Engine project -->
+                    <div class="project-container">
                         <h2>Little Game Engine</h2>
-                        <p>
-                            In this project, I explored a number of very interesting technologies. Written in C++, I used SDL and OpenGL
-                            to create a simple 3D renderer from the ground up.
-                        </p>
-                        <p>
-                            Some of the highlights have been learning more about 3D graphics & the OpenGL API, being able to apply
-                            C++ to a decent-size project, and adding Emscripten to my toolkit for compiling to Web Assembly.
-                        </p>
+                        <div class="content-frame pointer" id="little-engine-frame">
+                            <img class="contents" src="./engine/little-engine-img.png">
+                        </div>
+                        <!-- <div>
+                            <p>
+                                In this project, I explored a number of very interesting technologies. Written in C++, I used SDL and OpenGL
+                                to create a simple 3D renderer from the ground up.
+                            </p>
+                            <p>
+                                Some of the highlights have been learning more about 3D graphics & the OpenGL API, being able to apply
+                                C++ to a decent-size project, and adding Emscripten to my toolkit for compiling to Web Assembly.
+                            </p>
+                        </div> -->
                     </div>
-                </div>
 
-                <!-- Terrain renderer -->
-                <div class="project-container">
-                    <div>
+                    <!-- Terrain renderer -->
+                    <div class="project-container">
                         <h2>Terrain Generation</h2>
-                        <p>
-                            An exploration of (virtually) infinite terrain generation. This requires managing logical chunks of the terrain,
-                            creating Perlin noise for noise maps, and generating mesh data. In the future, I'd like to explore a level of detail system,
-                            and physics.
-                        </p>
-                        <p>
-                            Also built using C++, OpenGL, and Emscripten, this project uses what I've learned from 'Little Game Engine'.
-                            As such, I created another (minimalistic) game engine for this, in order to make better design choices this time around.
-                        </p>
-                    </div>
-                    <div class="content-frame pointer" id="terrain-frame">
-                        <img class="contents" src="./terrain/terrain-img.png">
-                        <canvas class="contents" id="canvas2" oncontextmenu="event.preventDefault()" tabindex=-1></canvas>
-                        <div class="overlay">
-                            <div class="spinner invisible"></div>
-                            <p class="overlay-text invisible">Click to load</p>
+                        <!-- <div>
+                            <p>
+                                An exploration of (virtually) infinite terrain generation. This requires managing logical chunks of the terrain,
+                                creating Perlin noise for noise maps, and generating mesh data. In the future, I'd like to explore a level of detail system,
+                                and physics.
+                            </p>
+                            <p>
+                                Also built using C++, OpenGL, and Emscripten, this project uses what I've learned from 'Little Game Engine'.
+                                As such, I created another (minimalistic) game engine for this, in order to make better design choices this time around.
+                            </p>
+                        </div> -->
+                        <div class="content-frame pointer" id="terrain-frame">
+                            <img class="contents" src="./terrain/terrain-img.png">
                         </div>
                     </div>
-                </div>
 
-                <!-- Veracity project -->
-                <div class="project-container project-container-left">
-                    <div class="content-frame left" id="veracity-frame">
-                        <img class="contents" src="./veracity/veracity-img.png">
-                        <canvas class="contents"></canvas>
-                        <div class="overlay">
-                            <div class="spinner invisible"></div>
-                            <p class="overlay-text invisible">Click to load</p>
-                        </div>
-                    </div>
-                    <div>
+                    <!-- Veracity project -->
+                    <div class="project-container">
                         <h2>Veracity Logic</h2>
-                        <p>
-                            A very interesting summer research project which involved combining the Event Calculus with the proposed
-                            Veracity Logic, for modelling the flow of trust in a network.
-                        </p>
-                        <p>
-                            The back-end was written in Prolog, and is integrated with the proof assistant Coq to verify
-                            results at runtime - it was a lot of fun to set up! The front-end is written in simple HTML, CSS, & JS.
-                        </p>
-                        <p>
-                            Check out the project repository
-                            <a href="https://github.com/Josh-J-A-Carter/Veracity-with-Event-Calculus" target="_blank">here</a>.
-                        </p>
+                        <div class="content-frame left" id="veracity-frame">
+                            <img class="contents" src="./veracity/veracity-img.png">
+                        </div>
+                        <!-- <div>
+                            <p>
+                                A very interesting summer research project which involved combining the Event Calculus with the proposed
+                                Veracity Logic, for modelling the flow of trust in a network.
+                            </p>
+                            <p>
+                                The back-end was written in Prolog, and is integrated with the proof assistant Coq to verify
+                                results at runtime - it was a lot of fun to set up! The front-end is written in simple HTML, CSS, & JS.
+                            </p>
+                            <p>
+                                Check out the project repository
+                                <a href="https://github.com/Josh-J-A-Carter/Veracity-with-Event-Calculus" target="_blank">here</a>.
+                            </p>
+                        </div> -->
                     </div>
                 </div>
-
-                <!-- Space-invaders project
-                <div class="project-container">
-                    <div>
-                        <h2>Spacer Invaders Game Jam</h2>
-                        <p>
-                            A fun little space-invaders themed game jam.
-                        </p>
-                        <p>
-                            Some strange design choices were made here! Without even mentioning the Rust vs C++ idea, 
-                            the gameplay is not revolutionary or even well balanced.
-                        </p>
-                        <p>
-                            On the contrary, I used this small project as an opportunity
-                            to explore different shaders, visual effects,
-                            & transitions.
-                        </p>
-                    </div>
-                    <div class="content-frame pointer" id="space-invaders-frame">
-                        <img class="contents" src="./space-invaders/space-invaders-img.png">
-                        <div class="overlay">
-                            <div class="spinner invisible"></div>
-                            <p class="overlay-text invisible">Click to load</p>
-                        </div>
-                    </div>
-                </div> -->
             </div>
 
             <div class="sub-container sc1 central">
@@ -217,12 +165,9 @@
                 </div>
             </div>
 
-            <!-- <div id="extra" class="sub-container">
-                <h1>Extra curricular</h1>
-
-            </div> -->
-
         </div>
     </body>
-    <script src="app.js"></script>
+
+    <!-- <script src="app.js"></script> -->
+
 </html>
