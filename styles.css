@@ -151,10 +151,9 @@ hr.span-col {
     background-color: #333;
     padding: 8px;
     border-radius: 4px;
-    /* align-content: stretch; */
     width: 100%;
     height: auto;
-    /* justify-content: stretch; */
+    justify-content: space-between;
     box-shadow: 0 2px 3px black;
 
     cursor: pointer;
