@@ -8,6 +8,8 @@
     --text-color1: var(--color2);
     --text-color2: var(--color1);
 
+    --img-width: 50%;
+
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
@@ -81,6 +83,15 @@ body {
 .span-col {
     column-span: all;
     padding: 40px;
+}
+
+.span-col-med {
+    column-span: all;
+    padding: 8px;
+}
+
+.span-col-small {
+    column-span: all;
 }
 
 hr.span-col {
@@ -163,12 +174,16 @@ hr.span-col {
     }
 
     .content-frame {
-        min-width: 60%;
-        max-width: 60%;
+        min-width: var(--img-width);
         margin-left: 50px;
         float: right;
         position: relative;
         margin-left: 50px;
+        align-content: center;
+    }
+
+    .content-summary {
+        align-content: center;
     }
 
     .content-frame.left {
@@ -195,16 +210,16 @@ hr.span-col {
 
 h1 {
     text-align: center;
-    font-size: 4vw;
+    font-size: 3vw;
 }
 
 h2 {
-    font-size: 2.5vw;
+    font-size: 2vw;
     text-align: left;
 }
 
 p {
-    font-size: 1.5vw;
+    font-size: 1.2vw;
 }
 
 .sc1 a {
@@ -217,9 +232,10 @@ p {
 
 .contents {
     left: 0;
-    top: 0;
     width: 100%;
-    height: 100%;
+    /* height: 100%; */
+    margin-top: auto;
+    margin-bottom: auto;
     border-radius: 4px;
 }
 
@@ -230,7 +246,7 @@ canvas.contents {
 
 img.contents {
     position: relative;
-    box-shadow: 0 3px 6px black;
+    box-shadow: 0 2px 3px black;
 }
 
 iframe.contents {

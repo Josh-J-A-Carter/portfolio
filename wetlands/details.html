@@ -9,46 +9,105 @@
             <a href="../index.html">Home</a>
         </div>
         <div id="contents">
+
+            <!-- Summary -->
+
             <div class="sub-container sc1">
-                <!-- Veracity project -->
-                <div class="project-container project-container-left">
-                    <div class="content-frame left" id="veracity-frame">
+                <div class="project-container">
+                    <div class="content-frame left">
                         <img class="contents" src="./wetlands-img.jpg">
-                        <canvas class="contents"></canvas>
-                        <div class="overlay">
-                            <div class="spinner invisible"></div>
-                            <p class="overlay-text invisible">Click to load</p>
-                        </div>
                     </div>
-                    <div>
-                        <h1 class="left">Veracity Logic</h1>
+                    <div class="content-summary">
+                        <h1 class="left">Virtual Wetlands</h1>
                         <p>
-                            A very interesting summer research project which involved combining the Event Calculus with the proposed
-                            Veracity Logic, for modelling the flow of trust in a network.
+                            Wetlands provide essential ecological services, but have been mostly wiped out in Aotearoa
+                            by agricultural expansion and industrialisation, and surviving ones continue to be threatened.
+                            This project is an investigation into how video games (and especially programming techniques) 
+                            can be used to educate about this problem.
                         </p>
                         <p>
-                            The back-end was written in Prolog, and is integrated with the proof assistant Coq to verify
-                            results at runtime - it was a lot of fun to set up! The front-end is written in simple HTML, CSS, & JS.
-                        </p>
-                        <p>
-                            Check out the project repository
-                            <a href="https://github.com/Josh-J-A-Carter/Veracity-with-Event-Calculus" target="_blank">here</a>.
+                            This was developed over one semester in my Capstone Project for my Graduate Diploma in Creative Technologies 
+                            (Game Programming) at Media Design School. The final outcome is a first-person game set in a native wetland, 
+                            with dynamic plant growth as the core mechanic.
                         </p>
                     </div>
                 </div>
             </div>
-            <div class="sub-container sc2">
 
+            <!-- Details -->
+
+            <div class="sub-container sc2">
                 <div class="details-columns">
-                    <h2>Lorem ipsum dolor sit amet...</h2>
-                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed!</p>
+                    <h2>Technical Evolution</h2>
+                    <p class="no-break">
+                        Before undertaking a Graduate Diploma at MDS, I became interested in simulating plant growth and tinkered around
+                        in Unity with C#. The results were pretty visually compelling, but this solution (1) did not allow for dynamics
+                        between plants, and (2) was not architecturally sound as it did not separate growth logic from mesh generation logic.
+                    </p>
+                    <br><img class="contents" src="./prototype-1.png">
+                    <hr class="span-col-small invisible">
+                    <!--  -->
+
+                    <p class="no-break">Upon reviewing the literature, I found a large body of research on L-Systems for individual-based simulation. 
+                        This approach has the following benefits: 
+                        <ol>
+                            <li>
+                                It can be extended for inter-plant communication.
+                            </li>
+                            <li>
+                                Growth logic is completely separated from mesh generation and is expressed through a scripting language.
+                            </li>
+                            <li>
+                                This scripting language is compact and expressive, plus does not need to be compiled.
+                            </li>
+                        </ol>
+                    </p>
+
+                    <br><img class="contents" src="./tech-dev-1.jpg">
+                    <hr class="span-col-small invisible">
+
+                    <img class="contents" src="./tech-dev-2.jpg">
+                    <p>It became quite time-consuming to make additions to & debug these programs, because an L-System interpreter is 
+                        effectively a pattern-matching programming language, so the logic can become quite difficult to keep in your head.
+                    </p>
+                    <br>
+                    <p>
+                        This made it even more time-consuming to add plants such as harakeke & parrot's feather because they have very 
+                        specific custom logic.
+                    </p>
+                    <br>
+                    <p>
+                        In the future, I would like to alleviate this by fixing some loose ends in the interpreter, and allowing for easier
+                        querying of the plant's local variables so that less logic is needed to propagate this data.
+                    </p>
+                    <hr class="span-col-med invisible">
+                    <p>
+                        A more pressing issue I encountered during this process, however, was optimisation. In particular, optimising 
+                        environmental queries between L-Systems, such as for the creation & destruction of branches, or light occlusion tests.
+                        The simulation needs to be able to quickly query and modify spatial data, potentially hundreds of times in a single 
+                        update, so an efficient data structure is required.
+                    </p>
+                    <p>
+                        My initial strategy used a non-recursive structure that partitioned the simulation into buckets of the same size.
+                        This was obviously not scalable, so I replaced it with an octree and made considerable headway in the way of performance.
+                        But as I continued with the project and wanted more trees in the scene, lag spikes became worse and worse.
+                    </p>
+                    <hr class="span-col-small invisible">
+                    <p>
+                        I eventually realised that the lag spikes were caused by the suboptimal space partitioning that octrees provide; 
+                        space is split recursively by a constant factor, instead of based on the bounds of clusters of objects. 
+                        As the octree had to deal with many small (almost) overlapping objects, while other objects are very far apart, 
+                        this forces excessive division of the space and thus kills traversal time.
+                        
+                        The solution was to use bounding volume hierarchies, though I'm sure I can squeeze even more performance out
+                        in the future by using C# unmanaged memory.
+                    </p>
                     <hr class="span-col invisible">
-                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed!</p>
-                    <div class="span-col"><img class="contents" src="./veracity-img.png"></div>
-                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed!</p>
-                    <hr class="span-col invisible">
-                    <p class="no-break">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed! Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita impedit vero consectetur soluta ut incidunt facere doloremque et id, temporibus provident rem ipsa unde eligendi minus perferendis debitis aliquid sed!</p>
-                    <br><img class="contents" src="./veracity-img.png">
+                    
+                    <h2>Final Outcome</h2>
+                    <div class="span-col-med"><img class="contents" src="./showcase-1.jpg"></div>
+                    <div class="span-col-med"><img class="contents" src="./showcase-2.jpg"></div>
+                    <div class="span-col-med"><img class="contents" src="./showcase-3.jpg"></div>
                 </div>
             </div>
         </div>

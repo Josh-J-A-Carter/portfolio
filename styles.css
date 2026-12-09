@@ -209,9 +209,15 @@ h1 {
     font-size: 4vw;
 }
 
+a.project-container {
+    text-decoration-line: none;
+}
+
 h2 {
     font-size: 2vw;
     text-align: left;
+
+    text-decoration-line: none;
 }
 
 p {
