@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-us">
+    <head>
+        <title>Josh Carter | Virtual Wetlands</title>
+        <link rel="stylesheet" href="../details.css">
+    </head>
+    <body class="preload">
+        <div id="header">
+            <a href="../index.html">Home</a>
+        </div>
+        <div id="contents">
+
+            <!-- Summary -->
+
+            <div class="sub-container sc1">
+                <div class="project-container">
+                    <div class="content-frame left">
+                        <img class="contents" src="./wetlands-img.jpg">
+                    </div>
+                    <div class="content-summary">
+                        <h1 class="left">Virtual Wetlands</h1>
+                        <p>
+                            Wetlands provide essential ecological services, but have been mostly wiped out in Aotearoa
+                            by agricultural expansion and industrialisation, and surviving ones continue to be threatened.
+                            This project is an investigation into how video games (and especially programming techniques) 
+                            can be used to educate about this problem.
+                        </p>
+                        <p>
+                            This was developed over one semester in my Capstone Project for my Graduate Diploma in Creative Technologies 
+                            (Game Programming) at Media Design School. The final outcome is a first-person game set in a native wetland, 
+                            with dynamic plant growth as the core mechanic.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details -->
+
+            <div class="sub-container sc2">
+                <div class="details-columns">
+                    <h2>Technical Evolution</h2>
+                    <p class="no-break">
+                        Before undertaking a Graduate Diploma at MDS, I became interested in simulating plant growth and tinkered around
+                        in Unity with C#. The results were pretty visually compelling, but this solution (1) did not allow for dynamics
+                        between plants, and (2) was not architecturally sound as it did not separate growth logic from mesh generation logic.
+                    </p>
+                    <br><img class="contents" src="./prototype-1.png">
+                    <hr class="span-col-small invisible">
+                    <!--  -->
+
+                    <p class="no-break">Upon reviewing the literature, I found a large body of research on L-Systems for individual-based simulation. 
+                        This approach has the following benefits: 
+                        <ol>
+                            <li>
+                                It can be extended for inter-plant communication.
+                            </li>
+                            <li>
+                                Growth logic is completely separated from mesh generation and is expressed through a scripting language.
+                            </li>
+                            <li>
+                                This scripting language is compact and expressive, plus does not need to be compiled.
+                            </li>
+                        </ol>
+                    </p>
+
+                    <br><img class="contents" src="./tech-dev-1.jpg">
+                    <hr class="span-col-small invisible">
+
+                    <img class="contents" src="./tech-dev-2.jpg">
+                    <p>It became quite time-consuming to make additions to & debug these programs, because an L-System interpreter is 
+                        effectively a pattern-matching programming language, so the logic can become quite difficult to keep in your head.
+                    </p>
+                    <br>
+                    <p>
+                        This made it even more time-consuming to add plants such as harakeke & parrot's feather because they have very 
+                        specific custom logic.
+                    </p>
+                    <br>
+                    <p>
+                        In the future, I would like to alleviate this by fixing some loose ends in the interpreter, and allowing for easier
+                        querying of the plant's local variables so that less logic is needed to propagate this data.
+                    </p>
+                    <hr class="span-col-med invisible">
+                    <p>
+                        A more pressing issue I encountered during this process, however, was optimisation. In particular, optimising 
+                        environmental queries between L-Systems, such as for the creation & destruction of branches, or light occlusion tests.
+                        The simulation needs to be able to quickly query and modify spatial data, potentially hundreds of times in a single 
+                        update, so an efficient data structure is required.
+                    </p>
+                    <p>
+                        My initial strategy used a non-recursive structure that partitioned the simulation into buckets of the same size.
+                        This was obviously not scalable, so I replaced it with an octree and made considerable headway in the way of performance.
+                        But as I continued with the project and wanted more trees in the scene, lag spikes became worse and worse.
+                    </p>
+                    <hr class="span-col-small invisible">
+                    <p>
+                        I eventually realised that the lag spikes were caused by the suboptimal space partitioning that octrees provide; 
+                        space is split recursively by a constant factor, instead of based on the bounds of clusters of objects. 
+                        As the octree had to deal with many small (almost) overlapping objects, while other objects are very far apart, 
+                        this forces excessive division of the space and thus kills traversal time.
+                        
+                        The solution was to use bounding volume hierarchies, though I'm sure I can squeeze even more performance out
+                        in the future by using C# unmanaged memory.
+                    </p>
+                    <hr class="span-col invisible">
+                    
+                    <h2>Final Outcome</h2>
+                    <div class="span-col-med"><img class="contents" src="./showcase-1.jpg"></div>
+                    <div class="span-col-med"><img class="contents" src="./showcase-2.jpg"></div>
+                    <div class="span-col-med"><img class="contents" src="./showcase-3.jpg"></div>
+                </div>
+            </div>
+        </div>
+    </body>
+    <script src="../app.js"></script>
+</html>
