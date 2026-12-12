@@ -24,7 +24,6 @@ body {
 }
 
 #header {
-    width: 100%;
     background-color: var(--bg-color2);
     color: var(--text-color2);
     position: relative;
